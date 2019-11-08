@@ -1,3 +1,25 @@
+## Module structure
+
+### Module.json
+The module json file describes all of the attributes of the module.
+Below is a list of all the **REQUIRED** attributes.
+
+* module.name - The modules name.
+* module.type - The module's type, either command or event.
+* module.target - The module's .js target file.
+* module.event / module.command - The event / command that triggers the module.
+* module.usage - Only needed for type of command. The commands usage
+
+Any other data may be added, and will be passed on through the config variable in the load and reload function.
+
+### Module.js
+The file that contains the modules code.
+Inside the module.exports, the following are all the functions that are triggered.
+
+* load(config) - **NOT OPTIONAL** - Function is triggered on module load. The modules .json gets parsed through.
+* reload(config) - **OPTIONAL** - Function is triggered on module reload, similar to load(), is gets parsed the .json. If not present, load() will be re-triggered
+* trigger(event / message, command, args) - **OPTIONAL** - Function is triggered when the event or command specified is triggered. Parsed is either the event data for events, or the message object, command and args for command modules.
+
 ## Creating modules
 
 ### Step 1
@@ -63,3 +85,5 @@ Just like that, you're done!
 
 You've made your first module!
 Go ahead and run your command by typing `[your bots prefix][your command]` in a server it's on!
+
+![](https://i.imgur.com/jXMvvGc.png)
