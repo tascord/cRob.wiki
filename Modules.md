@@ -5,12 +5,14 @@ The module json file describes all of the attributes of the module.
 Below is a list of all the **REQUIRED** attributes.
 
 * module.name - The modules name.
-* module.type - The module's type, either command or event.
+* module.type - The module's type, either command, event or constant.
 * module.target - The module's .js target file.
 * module.event / module.command - The event / command that triggers the module.
 * module.usage - Only needed for type of command. The commands usage
 
 Any other data may be added, and will be passed on through the config variable in the load and reload function.
+
+(Constants: Constants are a type of module only ever triggered through load(), it needs no trigger, usage, event or command)
 
 ### Module.js
 The file that contains the modules code.
